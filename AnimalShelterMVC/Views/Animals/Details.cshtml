@@ -1,0 +1,75 @@
+﻿@model AnimalShelterMVC.Models.Animal
+
+@{
+    ViewData["Title"] = $"Szczegóły – {Model.Name}";
+    var icon = Model.Species?.Name switch
+    {
+        "Pies" => "🐶",
+        "Kot" => "🐱",
+        "Królik" => "🐰",
+        _ => "🐾"
+    };
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary mb-3">← Powrót do katalogu</a>
+
+<div class="card shadow-sm">
+    <div class="row g-0">
+        <div class="col-md-5">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded-start h-100 w-100" style="object-fit: cover;" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="d-flex flex-column align-items-center justify-content-center bg-body-secondary text-secondary h-100" style="min-height: 300px;">
+                    <span style="font-size: 5rem;">@icon</span>
+                    <span class="mt-2">@Model.Species?.Name</span>
+                </div>
+            }
+        </div>
+        <div class="col-md-7">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1 class="h2 mb-0">@Model.Name</h1>
+                    @if (Model.IsAvailable)
+                    {
+                        <span class="badge bg-success fs-6">Dostępny do adopcji</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary fs-6">Obecnie niedostępny</span>
+                    }
+                </div>
+
+                <p class="lead">@Model.Description</p>
+
+                <hr />
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Gatunek</dt>
+                    <dd class="col-sm-8">@Model.Species?.Name</dd>
+
+                    <dt class="col-sm-4">Wiek</dt>
+                    <dd class="col-sm-8">@Model.AgeInYears @(Model.AgeInYears == 1 ? "rok" : "lat(a)")</dd>
+
+                    <dt class="col-sm-4">Płeć</dt>
+                    <dd class="col-sm-8">@Model.Gender</dd>
+
+                    <dt class="col-sm-4">Wymagania opiekuńcze</dt>
+                    <dd class="col-sm-8">@Model.Species?.CareRequirements</dd>
+
+                    <dt class="col-sm-4">Placówka</dt>
+                    <dd class="col-sm-8">
+                        <strong>@Model.Shelter?.Name</strong><br />
+                        @Model.Shelter?.Address, @Model.Shelter?.City<br />
+                        Tel.: @Model.Shelter?.PhoneNumber
+                    </dd>
+
+                    <dt class="col-sm-4">Data dodania</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
